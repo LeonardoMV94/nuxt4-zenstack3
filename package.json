@@ -1,0 +1,41 @@
+{
+  "name": "nuxt-zenstack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.96",
+    "@iconify-json/simple-icons": "^1.2.72",
+    "@nuxt/ui": "^4.5.1",
+    "@tanstack/query-async-storage-persister": "^5.90.24",
+    "@tanstack/query-persist-client-core": "^5.92.1",
+    "@tanstack/vue-query": "^5.92.9",
+    "@zenstackhq/better-auth": "^3.4.6",
+    "@zenstackhq/orm": "^3.4.6",
+    "@zenstackhq/plugin-policy": "^3.4.6",
+    "@zenstackhq/schema": "^3.4.6",
+    "@zenstackhq/server": "^3.4.6",
+    "@zenstackhq/tanstack-query": "^3.4.6",
+    "better-auth": "^1.5.5",
+    "idb-keyval": "^6.2.2",
+    "nuxt": "^4.3.1",
+    "pg": "^8.20.0",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "@better-auth/cli": "^1.4.21",
+    "@nuxt/eslint": "^1.15.2",
+    "@types/pg": "^8.18.0",
+    "@zenstackhq/cli": "^3.4.6",
+    "eslint": "^10.0.3",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.2.5"
+  }
+}
