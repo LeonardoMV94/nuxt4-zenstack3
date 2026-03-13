@@ -14,6 +14,9 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true }
   },
+  nitro: {
+    preset: 'bun'
+  },
 
   compatibilityDate: '2025-01-15',
 

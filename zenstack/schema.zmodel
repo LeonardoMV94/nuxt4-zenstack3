@@ -100,8 +100,6 @@ model Organization {
   logo          String?
   createdAt     DateTime @default(now())
   metadata      String?
-  // Número WhatsApp del negocio para el Shop (ej: "56912345678", sin + ni espacios)
-  whatsappPhone String?
 
   members     Member[]
   invitations Invitation[]

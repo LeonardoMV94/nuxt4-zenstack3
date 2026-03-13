@@ -1,60 +1,118 @@
-# Nuxt Starter Template
+# Nuxt SaaS Multi-tenant Starter Template
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+A modern, production-ready starter template for building multi-tenant SaaS applications. Powered by the Vue ecosystem and a robust backend architecture.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+## 🚀 Tech Stack
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+* **Frontend:** [Nuxt 4](https://nuxt.com/) (Vue framework)
+* **UI Components:** [Nuxt UI](https://ui.nuxt.com/) & [Tailwind CSS v4](https://tailwindcss.com/)
+* **Database & ORM:** [PostgreSQL](https://www.postgresql.org/), [Prisma](https://www.prisma.io/) (used only for schema and migrations), and **[ZenStack V3](https://zenstack.dev/) with [Kysely](https://kysely.dev/)**. Defines access control and authorization policies over your Prisma schema, using Kysely as a lightweight and type-safe query builder runtime instead of the heavy Prisma Client.
+* **Authentication:** [Better-Auth](https://better-auth.com/) (Secure, full-stack authentication)
+* **State Management / Data Fetching:** [Vue Query](https://tanstack.com/query/latest/docs/framework/vue/overview) (via `@tanstack/vue-query` and `@zenstackhq/tanstack-query`)
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+## ✨ Key Features
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+- **Multi-tenant Architecture Ready:** The database schema (`zenstack/schema.zmodel`) comes pre-configured with `Organization`, `Member`, and `Invitation` models.
+- **Role-Based Access Control (RBAC):** Granular permissions handled directly at the ORM level using ZenStack policies (`@@allow`).
+- **Complete Auth Flow:** Built-in models for Users, Sessions, Accounts, and Email Verification.
+- **Modern Developer Experience (DX):** Unified TypeScript types from backend to frontend, ESLint setup, and easy schema generation.
+- **Docker Ready:** Includes a `docker-compose.yml` to spin up your local PostgreSQL instance effortlessly.
 
-## Quick Start
+## 📋 Prerequisites
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
+Before you begin, ensure you have the following installed:
+- [Bun](https://bun.sh/) (Fast all-in-one JavaScript runtime & package manager)
+- [Docker](https://www.docker.com/) (optional, but recommended for running the local database)
 
-## Deploy your own
+## 🛠️ Installation & Setup
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
-
-## Setup
-
-Make sure to install the dependencies:
+### 1. Clone & Install Dependencies
 
 ```bash
-pnpm install
+# Clone the repository (or copy this template)
+# git clone <your-repo-url> my-saas
+# cd my-saas
+
+bun install
 ```
 
-## Development Server
+### 2. Environment Variables
 
-Start the development server on `http://localhost:3000`:
+Set up your local environment variables.
+Copy the example file to create a working `.env` file:
 
 ```bash
-pnpm dev
+cp .env.example .env
 ```
 
-## Production
+Ensure your `.env` contains the required keys (especially `BETTER_AUTH_SECRET` and `DATABASE_URL`). Example `.env`:
+```env
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your-random-strong-secret
+DATABASE_URL="postgresql://postgres:password123@localhost:5432/saas_db?schema=public"
+```
 
-Build the application for production:
+### 3. Setup the Database
+
+If you want to use the included `docker-compose.yml`, start your local Postgres server:
 
 ```bash
-pnpm build
+docker compose up -d
 ```
 
-Locally preview production build:
+Next, generate the ZenStack policies, Prisma client, and push the schema to the database:
 
 ```bash
-pnpm preview
+# 1. Evaluate ZenStack policies and generate the standard prisma schema
+bunx zenstack generate
+
+# 2. Push the generated schema to your PostgreSQL database
+bunx zenstack db push
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## 💻 Development
+
+Start the Nuxt development server using Bun:
+
+```bash
+bun run dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000)
+
+## 🏗️ Project Structure
+
+- `app/` - Your Nuxt frontend (pages, components, layouts, UI features).
+- `server/` - Nuxt Nitro endpoints (backend API routes powered by Better Auth and Prisma).
+- `zenstack/` - Contains `schema.zmodel`, the single source of truth for your database models and security policies. Run `bunx zenstack generate` whenever you change this.
+
+## 📦 Production Deployment
+
+1. Build the application:
+```bash
+bun run build
+```
+2. Preview the production build locally:
+```bash
+bun run preview
+```
+
+## 🚀 Automated Dokploy Deployment
+
+This template includes a pre-configured GitHub Actions workflow for deploying to Dokploy (`.github/workflows/dokploy.yml.example`). It automatically builds a Bun-optimized Docker image, pushes it to GitHub Container Registry (GHCR), and triggers a Dokploy webhook.
+
+To enable this workflow:
+1. Rename the file to `.github/workflows/dokploy.yml` (remove the `.example` extension).
+2. Configure the following **Repository Secrets** in your GitHub repository:
+   - `DATABASE_URL`: Your production database URL.
+   - `BETTER_AUTH_SECRET`: Your production auth secret.
+   - `NUXT_PUBLIC_SITE_URL`: Your production site URL.
+   - `DOKPLOY_WEBHOOK_APP`: The Dokploy webhook URL for your application.
+   - `DOKPLOY_TOKEN`: The Dokploy API Token.
+   - `DOKPLOY_APPLICATION_ID`: The specific Application ID in Dokploy.
+   - `NTFY_TOPIC`: (Optional) The topic string for [ntfy.sh](https://ntfy.sh) to receive success notifications.
+   - `GH_PAT`: A GitHub Personal Access Token with permissions to delete packages (required for the image cleanup step).
+
+## 📝 License
+
+[MIT](LICENSE)
